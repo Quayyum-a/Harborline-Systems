@@ -6,17 +6,18 @@ import ts from 'typescript';
 const root = process.cwd();
 const temporary = path.join(root, '.prerender');
 await mkdir(temporary, { recursive: true });
-for (const source of ['content.ts', 'pages.ts']) {
+for (const source of ['careers.ts', 'content.ts', 'pages.ts']) {
   const sourceText = await readFile(path.join(root, 'src', source), 'utf8');
   const compiled = ts.transpileModule(sourceText, {
     compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, moduleResolution: ts.ModuleResolutionKind.Bundler },
     fileName: source,
-  }).outputText.replace(/from\s+(['"]\.\/content)['"]/g, "from './content.js'");
+  }).outputText.replace(/from\s+(['"]\.\/content)['"]/g, "from './content.js'").replace(/from\s+(['"]\.\/careers)['"]/g, "from './careers.js'");
   await writeFile(path.join(temporary, source.replace('.ts', '.js')), compiled);
 }
 const pages = await import(`${pathToFileURL(path.join(temporary, 'pages.js')).href}?v=${Date.now()}`);
 const content = await import(`${pathToFileURL(path.join(temporary, 'content.js')).href}?v=${Date.now()}`);
 const { SITE: site, BRAND, LEGAL_NAME, GITHUB_URL, EMAIL, routes, guides, services, knowsAbout } = content;
+const { jobs } = await import(`${pathToFileURL(path.join(temporary, 'careers.js')).href}?jobs=${Date.now()}`);
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const plain = (value) => value.replace(/<[^>]+>/g, '');
 const orgId = `${site}/#organization`;
@@ -71,6 +72,8 @@ for (const route of routes) {
   if (breadcrumb) { graph.push(breadcrumb); pageNode.breadcrumb = { '@id': breadcrumb['@id'] }; }
   if (routeServices[route]) graph.push(...routeServices[route]);
   if (route === '/how-it-works') graph.push(faqNode(canonical, pages.getFaqs()));
+  const job = jobs.find((candidate) => `/careers/${candidate.slug}` === route);
+  if (job) graph.push({ '@type': 'JobPosting', '@id': `${canonical}#job`, title: job.title, description: job.description, employmentType: 'INTERN', jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Nigeria' }, hiringOrganization: { '@id': orgId }, url: canonical, directApply: false, occupationalCategory: job.department });
   if (guide) {
     graph.push({ '@type': 'Article', '@id': `${canonical}#article`, headline: guide.title, description, datePublished: guide.published, dateModified: guide.published, inLanguage: 'en', image: ogImage, mainEntityOfPage: { '@id': `${canonical}#webpage` }, author: { '@id': orgId }, publisher: { '@id': orgId } });
     graph.push(faqNode(canonical, guide.faqs));

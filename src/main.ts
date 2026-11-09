@@ -131,3 +131,32 @@ stageButtons.forEach((button) => button.addEventListener('click', () => {
     } });
   }).catch(update);
 }));
+
+
+const careerSearch = document.querySelector<HTMLInputElement>('[data-career-search]');
+const careerDepartment = document.querySelector<HTMLSelectElement>('[data-career-department]');
+const careerCards = [...document.querySelectorAll<HTMLElement>('.career-job')];
+const careerCount = document.querySelector<HTMLElement>('[data-career-count]');
+const careerEmpty = document.querySelector<HTMLElement>('[data-career-empty]');
+const filterCareers = () => {
+  const query = careerSearch?.value.trim().toLowerCase() ?? '';
+  const department = careerDepartment?.value ?? '';
+  let visible = 0;
+  careerCards.forEach((card) => {
+    const matches = (!query || (card.dataset.jobKeywords ?? '').includes(query)) && (!department || card.dataset.jobDepartment === department);
+    card.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  if (careerCount) careerCount.textContent = String(visible);
+  if (careerEmpty) careerEmpty.hidden = visible !== 0;
+};
+careerSearch?.addEventListener('input', filterCareers);
+careerDepartment?.addEventListener('change', filterCareers);
+document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((button) => button.addEventListener('click', async () => {
+  const email = button.dataset.copyEmail;
+  if (!email) return;
+  try { await navigator.clipboard.writeText(email); } catch { return; }
+  const original = button.textContent;
+  button.textContent = 'Copied';
+  window.setTimeout(() => { button.textContent = original; }, 1800);
+}));

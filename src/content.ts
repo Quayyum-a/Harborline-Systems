@@ -1,3 +1,4 @@
+import { jobs } from './careers';
 export const SITE = 'https://harborlinesystems.ltd';
 export const BRAND = 'Harborline Systems';
 // Legal company name. Confirm the CAC certificate has been issued before deploying this name publicly.
@@ -176,9 +177,11 @@ export const metadata: Record<string, { title: string; description: string }> = 
   '/checkout': { title: 'Payment coming soon | Harborline Systems', description: 'Online checkout is not available yet. Review the selected Harborline offer and price; card details are not collected and no payment is processed.' },
   '/guides/white-label-software-development': { title: 'White label software development explained | Harborline Systems', description: 'What white label software development means, why agencies use it, what to agree before work starts and when it is not the right fit.' },
   '/guides/choosing-a-software-development-partner': { title: 'How to choose a software development partner | Harborline Systems', description: 'A practical checklist for choosing a software development partner: define the problem, check evidence, compare scopes, plan communication and handover.' },
+  '/careers': { title: 'Careers at Harborline Systems | Remote internships', description: 'Explore remote internship opportunities at Harborline Systems in engineering, business development, marketing, design, operations and finance.' },
+  ...Object.fromEntries(jobs.map((job) => [`/careers/${job.slug}`, { title: `${job.title} | Harborline Careers`, description: `Remote ${job.title} internship at Harborline Systems. Apply by email and review the responsibilities, requirements and learning opportunities.` }])),
 };
 
-export const routes = ['/', '/agencies', '/businesses', '/services', '/how-it-works', '/about', '/work', '/work/papyr', '/work/splitcore', '/checkout', '/guides/white-label-software-development', '/guides/choosing-a-software-development-partner'] as const;
+export const routes = ['/', '/agencies', '/businesses', '/services', '/how-it-works', '/about', '/work', '/work/papyr', '/work/splitcore', '/checkout', '/guides/white-label-software-development', '/guides/choosing-a-software-development-partner', '/careers', ...jobs.map((job) => `/careers/${job.slug}`)] as const;
 
 export const knowsAbout = ['Software engineering', 'White label software development', 'Custom software development', 'Web application development', 'Mobile application development', 'Backend engineering', 'AI engineering', 'Business process automation', 'API development and integrations', 'Engineering support and maintenance'];
 
