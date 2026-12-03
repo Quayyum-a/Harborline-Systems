@@ -24,6 +24,8 @@ This repository contains the website source. It is a Vite and TypeScript marketi
 | `/checkout` | No-card status page for priced offers; payment is not available |
 | `/guides/white-label-software-development` | Guide: what white label software development means for agencies |
 | `/guides/choosing-a-software-development-partner` | Guide: a practical checklist for choosing a development partner |
+| `/careers` | Static recruitment directory with keyword search, department filtering and email-only applications |
+| `/careers/{role-slug}` | Individual role detail pages generated from `src/careers.ts` |
 
 ## Local development
 
@@ -34,6 +36,7 @@ The prebuild in `scripts/prerender.mjs` transpiles the shared TypeScript templat
 ## Structure
 
 - `src/content.ts`: factual pricing, services, processes, FAQs, contact templates and SEO content.
+- `src/careers.ts`: the twelve internship roles and shared engagement terms.
 - `src/pages.ts`: shared page templates, work index and source-linked case-study layouts.
 - `src/main.ts`: optional browser interactions, mobile navigation and the process stage switcher.
 - `src/styles.css`: the Harborline editorial design tokens and responsive layouts.
@@ -42,6 +45,7 @@ The prebuild in `scripts/prerender.mjs` transpiles the shared TypeScript templat
 - `DESIGN_SYSTEM.md`: palette, type, layout, interaction and writing standards.
 - `IMAGE-CREDITS.md`: individual photo pages and verified license notes.
 - `TODO.md`: detailed delivery outcomes and acceptance clauses.
+- `CAREERS_OPERATIONS.md`: instructions for maintaining vacancies and the schema fact gate.
 - `video/`: finished Harborline promo video, rendering script, local brand fonts and font licenses.
 - `visual-audit/finished/`: final desktop and mobile route screenshots used for handoff review.
 - `asset-review/unverified/`: a supplied image held outside the production site until its source can be matched.
@@ -50,7 +54,7 @@ The prebuild in `scripts/prerender.mjs` transpiles the shared TypeScript templat
 
 The Papyr and Splitcore pages are source-backed product studies, not client deliverables, endorsements or evidence of adoption. Each states what could and could not be verified. Do not introduce client names, customer logos, testimonials, revenue, awards or country coverage without evidence and permission. The two locally bundled Unsplash photographs are contextual stock images only, not Harborline staff or client work. See [IMAGE-CREDITS.md](IMAGE-CREDITS.md) for each source and license. The unmatched supplied warehouse image is preserved outside `public/` and is not built or published with the site.
 
-Contact links use mailto templates addressed to `hello@harborlinesystems.ltd`. No form backend or database is required for this public brochure site.
+Contact links and recruitment applications use mailto drafts addressed to `hello@harborlinesystems.ltd`. Visitors must send the draft themselves; applicants must attach their CV manually. No form backend, applicant database or upload service is used. JobPosting JSON-LD is withheld until posting dates and eligible applicant locations are confirmed. See `CAREERS_OPERATIONS.md` before changing vacancy terms or role status.
 # Harborline-Systems
 
 ## Search and discoverability

@@ -42,11 +42,12 @@ export const checkoutOffers = {
 } as const;
 
 export const services = [
-  { title: 'AI and intelligent systems', lead: 'Make knowledge easier to use.', detail: 'AI assistants, document search, knowledge retrieval and AI features for teams with information trapped in documents, inboxes or products.', tags: ['AI assistants', 'Document search', 'Knowledge retrieval'] },
-  { title: 'Automation and integrations', lead: 'Connect the work between tools.', detail: 'Business workflows, WhatsApp automation, CRM integrations, payment connections and messaging flows that keep operations moving.', tags: ['Business workflows', 'WhatsApp automation', 'CRM and payments'] },
-  { title: 'Applications and digital products', lead: 'Turn the next idea into something usable.', detail: 'Customer portals, mobile apps, SaaS products, dashboards and management systems built around a real outcome.', tags: ['Web applications', 'Mobile applications', 'SaaS and dashboards'] },
-  { title: 'Backend and infrastructure', lead: 'Give the product a dependable core.', detail: 'APIs, databases, authentication, business logic and third party integrations for products that need a clean foundation.', tags: ['APIs', 'Databases', 'Authentication'] },
-  { title: 'Engineering support', lead: 'Keep good software moving forward.', detail: 'Maintenance, code audits, bug fixing, performance work, upgrades and overflow engineering capacity.', tags: ['Maintenance', 'Code audits', 'Modernization'] },
+  { title: 'Software and mobile engineering', lead: 'Build a product around the work it needs to do.', detail: 'Custom web applications, mobile products, SaaS platforms, customer portals, dashboards and business software, scoped around a clear use case.', tags: ['Web applications', 'Mobile applications', 'SaaS products'], href: '/businesses' },
+  { title: 'AI engineering', lead: 'Make useful knowledge easier to reach.', detail: 'AI assistants, document intelligence, search and product features that connect to existing information and workflows.', tags: ['AI assistants', 'Document intelligence', 'Product features'], href: '/businesses' },
+  { title: 'Business automation and integrations', lead: 'Connect the work between tools.', detail: 'Workflow automation, APIs and system integrations for repeated handoffs, updates and operational processes.', tags: ['Business workflows', 'API integrations', 'Connected operations'], href: '/businesses' },
+  { title: 'Backend and cloud infrastructure', lead: 'Give digital products a dependable core.', detail: 'Backend services, databases, authentication, cloud architecture and deployment foundations designed for the requirements at hand.', tags: ['APIs', 'Databases', 'Cloud foundations'], href: '/businesses' },
+  { title: 'White label engineering', lead: 'Add delivery capacity without changing the client relationship.', detail: 'Confidential frontend, backend and full stack engineering inside an agency’s agreed workflow and repository.', tags: ['Agency delivery', 'Project support', 'Engineering capacity'], href: '/agencies' },
+  { title: 'Engineering support', lead: 'Keep existing software moving forward.', detail: 'Maintenance, modernization, code review, bug fixing and ongoing development for software that needs thoughtful care.', tags: ['Maintenance', 'Modernization', 'Ongoing development'], href: '/businesses' },
 ] as const;
 
 export const industries = [
