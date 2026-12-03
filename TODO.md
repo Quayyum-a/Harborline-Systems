@@ -24,3 +24,9 @@
 ## Founder-requested UI refinements — active
 
 - [x] **Link affordances and hero attribution.** Replace always-visible link arrows with a simple `>` marker that appears on hover and keyboard focus, and underline the link text at that time; ensure the marker never overlaps or obscures text. Remove visible hero image captions and photo-credit links from the website UI while preserving the full source, creator, license and attribution record in `IMAGE-CREDITS.md`.
+
+## Careers portal
+
+- [x] **Static email-only portal.** Keep all twelve roles in `src/careers.ts`; the directory, search, department filter, role pages and encoded mail drafts are generated from this source. No applicant details or CVs are stored by the site.
+- [x] **Transparent proposed terms.** Present remote collaboration, a proposed three-month duration, hours to be agreed, and compensation under review with no paid compensation promised. Do not imply a permanent role.
+- [ ] **JobPosting structured data.** Currently withheld. Confirm an accurate posting date and the applicant-location eligibility for each vacancy before adding `JobPosting` markup; do not infer a Nigeria-only or worldwide applicant pool from the remote working arrangement.

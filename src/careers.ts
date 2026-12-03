@@ -6,15 +6,19 @@ export type Job = {
   responsibilities: readonly string[];
   requirements: readonly string[];
   learning: string;
+  applicationDeadline: string;
+  positionsAvailable: string;
 };
 
 const common = {
   engagement: 'Internship',
-  location: 'Remote · Lagos, Nigeria',
+  location: 'Remote',
   experience: 'Entry level',
   hours: 'Flexible hours to be agreed',
   duration: 'Proposed three months',
   compensation: 'Compensation terms are under company review; no paid compensation is promised.',
+  applicationDeadline: 'No published deadline',
+  positionsAvailable: 'Not specified',
   availability: 'Currently accepting applications',
 } as const;
 
