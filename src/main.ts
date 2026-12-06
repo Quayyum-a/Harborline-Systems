@@ -160,3 +160,42 @@ document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((button) => 
   button.textContent = 'Copied';
   window.setTimeout(() => { button.textContent = original; }, 1800);
 }));
+
+
+// Pointer-led hero effects are decorative enhancements; the static 3D illustration
+// remains complete on touch devices and whenever reduced motion is requested.
+const heroVisual = document.querySelector<HTMLElement>('.hero-system-visual');
+const heroStage = heroVisual?.querySelector<HTMLElement>('.system-3d-stage');
+const followHeading = document.querySelector<HTMLElement>('.home-copy h1');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+if (heroVisual && heroStage && finePointer.matches && !reducedMotion.matches) {
+  heroVisual.addEventListener('pointermove', (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    heroVisual.style.setProperty('--spot-x', `${x}px`);
+    heroVisual.style.setProperty('--spot-y', `${y}px`);
+    if (followHeading) {
+      const dx = (x / bounds.width - 0.5) * 5;
+      const dy = (y / bounds.height - 0.5) * 4;
+      followHeading.style.setProperty('--follow-x', `${dx.toFixed(1)}px`);
+      followHeading.style.setProperty('--follow-y', `${dy.toFixed(1)}px`);
+    }
+  });
+  heroVisual.addEventListener('pointerleave', () => {
+    heroVisual.style.setProperty('--spot-x', '50%');
+    heroVisual.style.setProperty('--spot-y', '50%');
+    followHeading?.style.setProperty('--follow-x', '0px');
+    followHeading?.style.setProperty('--follow-y', '0px');
+  });
+  heroStage.addEventListener('pointerdown', (event) => {
+    const bounds = heroStage.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'pointer-ripple';
+    ripple.setAttribute('aria-hidden', 'true');
+    ripple.style.left = `${event.clientX - bounds.left}px`;
+    ripple.style.top = `${event.clientY - bounds.top}px`;
+    heroStage.append(ripple);
+    window.setTimeout(() => ripple.remove(), 1000);
+  });
+}
