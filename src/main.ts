@@ -124,12 +124,11 @@ stageButtons.forEach((button) => button.addEventListener('click', () => {
     if (stageName) stageName.textContent = `0${index + 1} / ${stage.name}`;
   };
   if (!panel || reducedMotion.matches) { update(); return; }
-  import('gsap').then(({ gsap }) => {
-    gsap.to(panel, { opacity: 0.45, y: 3, duration: 0.12, onComplete: () => {
-      update();
-      gsap.to(panel, { opacity: 1, y: 0, duration: 0.18, ease: 'power1.out' });
-    } });
-  }).catch(update);
+  panel.classList.add('is-updating');
+  window.setTimeout(() => {
+    update();
+    window.requestAnimationFrame(() => panel.classList.remove('is-updating'));
+  }, 90);
 }));
 
 
