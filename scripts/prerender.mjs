@@ -17,7 +17,6 @@ for (const source of ['careers.ts', 'content.ts', 'pages.ts']) {
 const pages = await import(`${pathToFileURL(path.join(temporary, 'pages.js')).href}?v=${Date.now()}`);
 const content = await import(`${pathToFileURL(path.join(temporary, 'content.js')).href}?v=${Date.now()}`);
 const { SITE: site, BRAND, LEGAL_NAME, GITHUB_URL, EMAIL, routes, guides, services, knowsAbout } = content;
-const { jobs } = await import(`${pathToFileURL(path.join(temporary, 'careers.js')).href}?jobs=${Date.now()}`);
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const plain = (value) => value.replace(/<[^>]+>/g, '');
 const orgId = `${site}/#organization`;
@@ -72,8 +71,8 @@ for (const route of routes) {
   if (breadcrumb) { graph.push(breadcrumb); pageNode.breadcrumb = { '@id': breadcrumb['@id'] }; }
   if (routeServices[route]) graph.push(...routeServices[route]);
   if (route === '/how-it-works') graph.push(faqNode(canonical, pages.getFaqs()));
-  const job = jobs.find((candidate) => `/careers/${candidate.slug}` === route);
-  if (job) graph.push({ '@type': 'JobPosting', '@id': `${canonical}#job`, title: job.title, description: job.description, employmentType: 'INTERN', jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Nigeria' }, hiringOrganization: { '@id': orgId }, url: canonical, directApply: false, occupationalCategory: job.department });
+  // JobPosting structured data is intentionally withheld until posting dates and eligible
+  // applicant locations are confirmed. The roles remain available as ordinary indexable pages.
   if (guide) {
     graph.push({ '@type': 'Article', '@id': `${canonical}#article`, headline: guide.title, description, datePublished: guide.published, dateModified: guide.published, inLanguage: 'en', image: ogImage, mainEntityOfPage: { '@id': `${canonical}#webpage` }, author: { '@id': orgId }, publisher: { '@id': orgId } });
     graph.push(faqNode(canonical, guide.faqs));

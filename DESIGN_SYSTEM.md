@@ -1,76 +1,52 @@
 # Harborline Systems design system
 
-## Brand essence
+## Brand and positioning
 
-**Positioning:** Harborline Systems gives agencies confidential engineering delivery capacity and helps businesses turn operational problems into useful software, AI and automation. It is based in Lagos, Nigeria.
+Harborline Systems builds software, digital products, AI-powered solutions and business automation for businesses, and provides confidential white-label engineering capacity to digital agencies. The website should make both audiences and the next step clear without unsupported proof or inflated claims.
 
-**Personality:** capable, unshowy, practical.
+Primary homepage headline: “We build the software that moves your business forward.” Supporting copy explains the business and agency offers directly. Use practical calls to action such as “Build a solution with us” and “Explore agency partnerships.”
 
-**Signature brand color:** Sea `#146A67`. It signals a working shoreline rather than a neon technology glow. Use it for primary actions, key words, fine rules and interaction states, not as a large gradient.
+Keep commercial facts unchanged. Published prices, included hours, exclusions, delivery terms and the “Payment coming soon” checkout status must remain accurate. Do not add client relationships, adoption, revenue, testimonials, performance results, deployments or other unverified claims. Product work must retain its prototype or work-in-progress status.
 
-## Direction
+## Visual direction
 
-The selected movement is coastal industrial editorial. It combines the quiet structure of a printed field guide with grounded photography of people doing real work. Its point of view is that software belongs close to the work, not above it.
+Premium, minimal software engineering, informed by the clarity, confidence and restraint of high-quality product sites without copying another brand's layout, wording or graphics. Use generous whitespace, precise alignment, strong hierarchy, a calm reading rhythm and a direct route to action.
 
-The interface follows four principles. First, show the work and its people instead of unsupported technology spectacle. Second, explain the engagement model in plain language before introducing capability detail. Third, let pricing, process and confidentiality read as real business information, not as decorative cards. Fourth, leave enough open paper around the typography for both audiences to find their route quickly.
+The main design language includes two deliberate CSS 3D treatments:
 
-The homepage is an asymmetric editorial opening: a direct promise and two conversion paths sit beside a credited working photograph. Subsequent sections change rhythm rather than repeat one card pattern. Agency terms are a compact row based price manifest; business entry points are a comparison list; capabilities use descriptive rows; the process is an interactive four step explanation that remains readable without motion or scripting. Internal routes are direct documents, not hidden modal states.
+1. The home hero presents a layered conceptual systems model: software, APIs and integrations, AI and automation, and cloud foundations. It is an original HTML/CSS composition, explicitly described as conceptual rather than a deployed customer system. Its perspective and gentle floating motion are decorative; the headline and service copy carry the meaning without animation.
+2. Audience pathways and homepage capability tiles use offset backing planes, perspective and restrained hover/focus lift to give the key offers physical depth. Their text and links remain in ordinary document flow, and the cards remain understandable without pointer interaction.
 
-## Palette
+Do not add a large 3D engine for these effects. Avoid excessive gradients, neon borders, generic AI images, stock laptop photography in the homepage hero, or decoration that obscures service information or calls to action. Existing photography outside the hero must remain identified as illustrative where relevant.
+
+## Palette and typography
+
+The live tokens are maintained in `src/styles.css`.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Paper | `#F5F2E9` | Main canvas and site header |
-| Bright paper | `#FBFAF6` | Selected content surfaces |
-| Ink | `#18302D` | Main text, dark contact and footer fields |
-| Ink soft | `#344B46` | Secondary strong text |
-| Slate | `#5E7068` | Body copy and low emphasis text |
-| Rule | `#D6D9CF` | Light section separators |
-| Sea | `#146A67` | Signature color, links, focus, primary action |
-| Deep sea | `#104E4C` | Pressed or high contrast sea state |
-| Sea pale | `#DEEBE4` | Occasional visual breathing room |
-| Clay | `#BC7653` | A small counterpoint for rules and graphic accents |
+| Paper | `#F5F7F5` | Main canvas and header |
+| Bright paper | `#FFFFFF` | Raised content surfaces |
+| Ink | `#171B19` | Main text and dark contact/footer fields |
+| Ink soft | `#353C38` | Secondary strong text |
+| Slate | `#69736D` | Body copy and secondary information |
+| Rule | `#E0E5E1` | Separators and quiet boundaries |
+| Sea | `#176B66` | Single brand accent: actions, key words and focus |
+| Deep sea | `#10534F` | High-contrast pressed/hover state |
+| Sea pale | `#E7EFEB` | Restrained depth planes and soft surfaces |
 
-Do not use status dots, repeated luminous grids, blurred halos or simulated glass surfaces. Color surfaces are flat and meaning led.
-
-## Typography
-
-DM Serif Display is reserved for expressive headlines and large prices. DM Sans is used for body text, navigation, buttons, labels and controls. This pairing contrasts literary emphasis with workmanlike clarity. Body copy is 16 pixels or larger on mobile; small eyebrow labels are secondary information, never the only way to understand a section. Headings use a tight display rhythm. Long copy keeps a readable measure and normal sentence case.
-
-System sans and Georgia are graceful fallbacks. The site imports DM fonts using `display=swap`. Avoid long body passages in uppercase, decorative monospaced labels, and indiscriminately oversized section headings.
-
-## Wordmark and visual motifs
-
-The wordmark is a custom setting of “Harborline Systems” paired with a three stroke line mark. The lines shorten by one step to suggest an engineered channel. The favicon uses the same tapering line idea, with a single clay stroke. No colored status dot accompanies the logo.
-
-Three restrained motifs carry the identity: the stepped line mark; fine rules and table like indexes that show the structure of a real engagement; and a broad, unbroken horizontal flow from problem to scope to delivery. None imitates a nautical instrument or a generic network diagram.
-
-## Voice
-
-Headlines state what the audience can do. Agency copy foregrounds confidentiality and capacity; business copy begins with the operational problem. Calls to action say what is inside the next click. Avoid inflated claims, anonymous social proof, unexplained acronyms and dashboard language that suggests a client system.
-
-Examples: “Your agency can take on more work. Without hiring another developer.” “Bring the problem. We will map the answer.” Visible marketing copy avoids hyphenated terms; write “white label,” “full stack” and “on call.”
+DM Sans is used across display and body text, with system-sans fallbacks. Headings can be large but must remain legible and responsive. Body copy stays readable; small uppercase labels are supplementary and never the only way to understand a section.
 
 ## Components and layout
 
-Use a readable maximum measure of about 1220 pixels on desktop and consistent side gutters. The header is a paper strip with a solid hairline, not an overlay. Buttons are rectangular, have a minimum height of 50 pixels, and show a clear verb plus a directional cue. Navigation links, price rows, capability lists, FAQs and footers remain semantic links or native elements.
+Use a readable maximum measure of about 1220 pixels on desktop and consistent side gutters. The header remains a solid, high-contrast navigation surface with working page-preview menus for hover, keyboard and touch. Buttons use clear verbs and directional cues that appear on hover/focus, not as always-visible arrows that crowd labels.
 
-Photo figures keep their aspect ratio, meaningful alternative text and a small linked credit. Use one image for a deliberate scene and never imply that stock images show Harborline staff or customers. The service index and plan comparisons prefer open rows over arrays of interchangeable cards. On small screens, switch to a single column while retaining the reading order and clear links.
+Home content should identify both customer paths and give useful detail about each service. The homepage includes the eight requested service families: custom software; web and mobile applications; backend and APIs; AI engineering; business automation and integrations; cloud infrastructure and DevOps; ongoing engineering support; and white-label development. Service descriptions explain deliverables and the problem they address rather than listing technology alone.
 
-## Interactions and motion
+Keep pricing and process information readable as business information, not decorative proof. Contact stays on the verified email route unless an existing submission endpoint is confirmed. The current Careers portal remains static and email-draft-only; it does not collect applications or CVs.
 
-The process page is the one main interactive explainer. Its initial request stage is present in the HTML; buttons change one text panel and announce the new content through a polite live region. Motion is a short opacity and 3 pixel shift on demand, and GSAP is dynamically loaded only after the visitor chooses another step. Reduced motion updates the stage immediately with no animation. Nothing autoplays.
+## Motion and accessibility
 
-Hover is an optional enhancement. Every action is operable with a keyboard, focus remains clearly visible and mobile menu controls are at least 44 by 44 pixels. `Escape` closes the mobile navigation and returns focus to its button. FAQ answers use native disclosure elements.
+Motion is restrained and purposeful. The hero model may float gently; the 3D cards lift only as an enhancement on hover or keyboard focus. Under `prefers-reduced-motion: reduce`, the hero remains as a static layered 3D illustration and motion is removed. On touch devices, the depth surfaces remain visible without requiring hover or pointer tracking.
 
-## Responsive and accessibility standards
-
-Retain content and action order from desktop to phone. Avoid horizontal scrolling at 320 pixels, keep body text readable and keep controls touch sized. Maintain strong text contrast against paper and ink surfaces. Do not use color alone to mark active states; navigation uses an active text color plus current page hierarchy, and process controls expose `aria-pressed`. Images have explicit dimensions, useful alt text, and local optimized WebP files. All content remains available with JavaScript disabled, except the optional ability to switch process stages.
-
-## Applied research
-
-This system adapts research about preserving real site wiring and auditing rendered pages from [Hallmark](https://github.com/Nutlope/hallmark); restrained property specific motion, visible focus and a designed reduced motion path from [Design Engineering](https://github.com/AgentsORG/design-engineering); demonstrable brand specificity and working, living tokens from [UI UX Kit](https://github.com/arham777/ui-ux-kit); and content dependent composition rather than unexamined anti-patterns from [Anti AI Slop Skills](https://github.com/Krirox/anti-ai-slop-skills) and [anti-ai-slop](https://github.com/muris11/anti-ai-slop). The [Payoneer website](https://www.payoneer.com/) informed the way audiences and paths are grouped, not the appearance of this design.
-
-### Conceptual product interface
-
-The services page includes one hand built document search concept to make AI information retrieval concrete. Its sample labels are illustrative only; the page explicitly says it is not a deployed Harborline product or a client project. It contains no fake performance metrics, company marks or customer proof. This is an explanatory composition in HTML and CSS, not a screenshot of a claimed customer system.
+Preserve semantic HTML, keyboard-operable links and controls, visible focus states, useful alternative text, one clear H1 per page, reduced-motion support, responsive reading order and layouts from 320px upward. Do not hijack scrolling or make any content depend on animation or JavaScript for comprehension.
