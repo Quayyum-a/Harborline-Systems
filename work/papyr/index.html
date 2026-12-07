@@ -4,6 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      var match = document.cookie.match(/(?:^|;\s*)harborline_consent=([^;]*)/);
+      var saved = '';
+      try { saved = match ? decodeURIComponent(match[1]) : ''; } catch (_) {}
+      window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.loadHarborlineGtm = function () {
+        if (window.harborlineGtmLoaded) return;
+        window.harborlineGtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var first = document.getElementsByTagName('script')[0];
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5WZGMVH8';
+        if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+        else document.head.appendChild(tag);
+      };
+      if (saved === 'v1.analytics') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        window.loadHarborlineGtm();
+      }
+    })();
+  </script>
   <meta name="google-site-verification" content="WYcCIBXPndtFN1SFAGP8aJ0JVTA7Riy0z-jdJyfgmbE">
   <meta name="description" content="Engineering case study for Papyr, a digital handwritten-ledger prototype. Inspect its Next.js, React, TypeScript and Supabase approach, public entry screenshot, documented blockers and next steps.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -122,7 +147,37 @@
     <section class="section case-implementation" id="implementation"><div class="container case-implementation-grid"><div><p class="eyebrow">05 / Selected implementation</p><h2>Details you can<br><em>follow to source.</em></h2><p>The current book list fetches records for the signed-in user and provides search, recent filtering, create and delete flows. In the inspected source, the displayed page count is still set to zero as a TODO rather than queried from the pages table.</p><div class="case-source-list"><span>Repositories and source files</span><a href="https://github.com/Quayyum-a/Papyr" target="_blank" rel="noopener noreferrer">Papyr source repository<span class="link-arrow" aria-hidden="true">&gt;</span></a><a href="https://github.com/Quayyum-a/Papyr/blob/main/src/components/ledger-workspace/useLedgerCanvas.ts" target="_blank" rel="noopener noreferrer">Canvas lifecycle source<span class="link-arrow" aria-hidden="true">&gt;</span></a><a href="https://github.com/Quayyum-a/Papyr/blob/main/src/hooks/useInkEngine.ts" target="_blank" rel="noopener noreferrer">Ink and history source<span class="link-arrow" aria-hidden="true">&gt;</span></a></div></div><aside class="case-stack-panel"><p class="eyebrow">Stack observed in source</p><ul><li>Next.js 14</li><li>React</li><li>TypeScript</li><li>Supabase</li></ul><div class="case-demo-panel"><span>DEMONSTRATION ACCESS</span><a class="button button-solid" href="https://papyr-app-mu.vercel.app/auth/signup" target="_blank" rel="noopener noreferrer">Open Papyr’s public sign-up screen<span class="link-arrow" aria-hidden="true">&gt;</span></a></div></aside></div></section>
     <section class="section case-limitations"><div class="container case-limits-grid"><article><p class="eyebrow">06 / Current status and limits</p><h2>What remains<br><em>unfinished.</em></h2><ul><li>The public deployment exposes the entry and sign-up experience; this review did not create an account or inspect a signed-in ledger workspace.</li><li>The repository’s KNOWN_ISSUES.md (last updated 2026-08-16) lists a critical blank-canvas sizing regression, mobile workspace rendering issues, and handwriting recognition and recognized-text persistence as unfinished. These dated issues were not reproduced or re-tested in this task.</li><li>The MVP document’s latency, adoption and usability figures are targets, not measured results. No user adoption or performance outcome is claimed here.</li></ul></article><article><p class="eyebrow">07 / Potential improvements</p><h2>What to do<br><em>next.</em></h2><ul><li>Reproduce and close the canvas-sizing and mobile-layout issues on current devices.</li><li>Complete and test recognition-to-cell persistence before presenting recognition as a feature.</li><li>Add an authenticated, non-production demo with safe sample records and a documented reset path.</li></ul></article></div></section>
     <section class="section case-close"><div class="container case-close-inner"><a class="text-link" href="/work"><span class="link-arrow" aria-hidden="true">&gt;</span> Back to all engineering work</a><div><p class="eyebrow">A useful next conversation</p><h2>Have a problem<br><em>like this?</em></h2><p>Bring the situation, not a finished technical brief.</p><a class="button button-solid" href="mailto:hello@harborlinesystems.ltd?subject=Papyr%20case%20study%20%7C%20Harborline%20Systems">Discuss a project<span class="link-arrow" aria-hidden="true">&gt;</span></a></div></div></section>
-  </main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/" aria-label="Harborline Systems home"><span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Harborline <span class="wordmark-light">Systems</span></span></a><p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:hello@harborlinesystems.ltd">hello@harborlinesystems.ltd</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© 2026 Harborline Systems Limited</span><span>7 years solving business problems. One system at a time.</span></div></footer></div>
+  </main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/" aria-label="Harborline Systems home"><span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Harborline <span class="wordmark-light">Systems</span></span></a><p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:hello@harborlinesystems.ltd">hello@harborlinesystems.ltd</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© 2026 Harborline Systems Limited</span><span>7 years solving business problems. One system at a time.</span><button class="cookie-settings-link" type="button" data-cookie-settings aria-controls="cookie-consent-card" aria-expanded="false">Cookie settings</button></div></footer><aside id="cookie-consent-card" class="cookie-consent" data-cookie-consent hidden role="region" aria-label="Cookie consent preferences">
+  <div data-consent-intro>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-consent-title">We value your privacy.</h2>
+    <p class="cookie-consent-copy" id="cookie-consent-description">We use cookies to understand how visitors interact with Harborline and improve your browsing experience. You can choose which cookies to allow.</p>
+    <div class="cookie-consent-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-accept>Accept all</button>
+      <button type="button" data-cookie-reject>Reject optional</button>
+      <button type="button" data-cookie-customize>Customize</button>
+    </div>
+  </div>
+  <div data-consent-preferences hidden>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-preferences-title" data-consent-preferences-title tabindex="-1">Cookie preferences</h2>
+    <p class="cookie-consent-copy">Choose which optional cookies to allow. Essential cookies are always active.</p>
+    <div class="cookie-category-list" role="group" aria-label="Cookie categories">
+      <div class="cookie-category">
+        <div><strong>Essential cookies</strong><p>Used to remember this consent choice.</p></div>
+        <span class="cookie-essential-status">Always active</span>
+      </div>
+      <div class="cookie-category">
+        <div><strong>Analytics cookies</strong><p>Optional cookies used for Google Analytics.</p></div>
+        <label class="cookie-toggle"><span class="sr-only">Allow Analytics cookies</span><input type="checkbox" data-cookie-analytics><span class="cookie-toggle-track" aria-hidden="true"></span></label>
+      </div>
+    </div>
+    <div class="cookie-consent-actions cookie-preference-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-save>Save preferences</button>
+      <button type="button" data-cookie-cancel>Back</button>
+    </div>
+  </div>
+</aside></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

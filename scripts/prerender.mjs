@@ -85,6 +85,31 @@ for (const route of routes) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      var match = document.cookie.match(/(?:^|;\\s*)harborline_consent=([^;]*)/);
+      var saved = '';
+      try { saved = match ? decodeURIComponent(match[1]) : ''; } catch (_) {}
+      window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.loadHarborlineGtm = function () {
+        if (window.harborlineGtmLoaded) return;
+        window.harborlineGtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var first = document.getElementsByTagName('script')[0];
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5WZGMVH8';
+        if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+        else document.head.appendChild(tag);
+      };
+      if (saved === 'v1.analytics') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        window.loadHarborlineGtm();
+      }
+    })();
+  </script>
   <meta name="google-site-verification" content="WYcCIBXPndtFN1SFAGP8aJ0JVTA7Riy0z-jdJyfgmbE">
 ${route === '/' ? '  <meta name="msvalidate.01" content="8BC99A1F41780B26A06BFAC8D204CE5A" />\n' : ''}  <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robotsDirective}">

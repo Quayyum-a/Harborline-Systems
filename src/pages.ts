@@ -45,9 +45,41 @@ const header = (active: string) => {
   return `<header class="site-header"><div class="container nav-wrap">${logo}<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button><nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">${navigationPreviews.map((item) => navPreviewItem(active, item)).join('')}<a class="nav-cta" href="${action.href}">${action.label} ${linkArrow}</a></nav></div></header>`;
 };
 
-const footer = () => `<footer class="site-footer"><div class="container footer-top"><div>${logo}<p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:${EMAIL}">${EMAIL}</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} ${LEGAL_NAME}</span><span>7 years solving business problems. One system at a time.</span></div></footer>`;
+const footer = () => `<footer class="site-footer"><div class="container footer-top"><div>${logo}<p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:${EMAIL}">${EMAIL}</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} ${LEGAL_NAME}</span><span>7 years solving business problems. One system at a time.</span><button class="cookie-settings-link" type="button" data-cookie-settings aria-controls="cookie-consent-card" aria-expanded="false">Cookie settings</button></div></footer>`;
 
-const wrap = (path: string, body: string) => `${header(path)}<main id="main-content">${body}</main>${footer()}`;
+const cookieConsent = () => `<aside id="cookie-consent-card" class="cookie-consent" data-cookie-consent hidden role="region" aria-label="Cookie consent preferences">
+  <div data-consent-intro>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-consent-title">We value your privacy.</h2>
+    <p class="cookie-consent-copy" id="cookie-consent-description">We use cookies to understand how visitors interact with Harborline and improve your browsing experience. You can choose which cookies to allow.</p>
+    <div class="cookie-consent-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-accept>Accept all</button>
+      <button type="button" data-cookie-reject>Reject optional</button>
+      <button type="button" data-cookie-customize>Customize</button>
+    </div>
+  </div>
+  <div data-consent-preferences hidden>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-preferences-title" data-consent-preferences-title tabindex="-1">Cookie preferences</h2>
+    <p class="cookie-consent-copy">Choose which optional cookies to allow. Essential cookies are always active.</p>
+    <div class="cookie-category-list" role="group" aria-label="Cookie categories">
+      <div class="cookie-category">
+        <div><strong>Essential cookies</strong><p>Used to remember this consent choice.</p></div>
+        <span class="cookie-essential-status">Always active</span>
+      </div>
+      <div class="cookie-category">
+        <div><strong>Analytics cookies</strong><p>Optional cookies used for Google Analytics.</p></div>
+        <label class="cookie-toggle"><span class="sr-only">Allow Analytics cookies</span><input type="checkbox" data-cookie-analytics><span class="cookie-toggle-track" aria-hidden="true"></span></label>
+      </div>
+    </div>
+    <div class="cookie-consent-actions cookie-preference-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-save>Save preferences</button>
+      <button type="button" data-cookie-cancel>Back</button>
+    </div>
+  </div>
+</aside>`;
+
+const wrap = (path: string, body: string) => `${header(path)}<main id="main-content">${body}</main>${footer()}${cookieConsent()}`;
 const eyebrow = (label: string) => `<p class="eyebrow">${label}</p>`;
 
 const home = () => wrap('/', `
