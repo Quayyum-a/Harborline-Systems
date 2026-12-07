@@ -1,4 +1,5 @@
 import { getMetadata, renderPage } from './pages';
+import { initCookieConsent } from './cookie-consent';
 import { processStages, routes } from './content';
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -7,6 +8,7 @@ const pagePath = validRoutes.includes(path) ? path : '';
 const offerSlug = new URLSearchParams(window.location.search).get('offer') ?? undefined;
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) app.innerHTML = renderPage(pagePath, offerSlug);
+initCookieConsent();
 const meta = getMetadata(pagePath);
 document.title = meta.title;
 document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);

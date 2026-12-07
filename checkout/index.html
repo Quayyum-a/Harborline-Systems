@@ -4,6 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      var match = document.cookie.match(/(?:^|;\s*)harborline_consent=([^;]*)/);
+      var saved = '';
+      try { saved = match ? decodeURIComponent(match[1]) : ''; } catch (_) {}
+      window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.loadHarborlineGtm = function () {
+        if (window.harborlineGtmLoaded) return;
+        window.harborlineGtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var first = document.getElementsByTagName('script')[0];
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5WZGMVH8';
+        if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+        else document.head.appendChild(tag);
+      };
+      if (saved === 'v1.analytics') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        window.loadHarborlineGtm();
+      }
+    })();
+  </script>
   <meta name="google-site-verification" content="WYcCIBXPndtFN1SFAGP8aJ0JVTA7Riy0z-jdJyfgmbE">
   <meta name="description" content="Online checkout is not available yet. Review the selected Harborline offer and price; card details are not collected and no payment is processed.">
   <meta name="robots" content="noindex, follow">
@@ -118,7 +143,37 @@
       <div class="checkout-copy"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Checkout status</span></nav><p class="eyebrow">Checkout status</p><h1>Payment <em>coming soon.</em></h1><p class="page-lede">Online checkout is not available yet. This page is a status notice, not an order. No card details are collected and no payment is processed.</p><div class="checkout-assurance"><span aria-hidden="true">01</span><p>There is no card form, payment provider or charge on this page.</p></div><div class="hero-actions"><a class="button button-solid" href="/businesses">Return to business plans<span class="link-arrow" aria-hidden="true">&gt;</span></a><a class="button button-text" href="mailto:hello@harborlinesystems.ltd?subject=Offer%20enquiry%20%7C%20Harborline%20Systems">Ask a question<span class="link-arrow" aria-hidden="true">&gt;</span></a></div></div>
       <aside class="checkout-summary" aria-label="Selected offer"><p class="eyebrow">Selected offer</p><h2>No offer selected</h2><p class="checkout-summary-detail">Choose an offer from the agency or business pricing page to review its current price.</p><p class="checkout-note">No payment information has been requested.</p><div class="checkout-summary-foot"><span>STATUS</span><strong>Payment coming soon</strong></div></aside>
     </div></section>
-  </main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/" aria-label="Harborline Systems home"><span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Harborline <span class="wordmark-light">Systems</span></span></a><p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:hello@harborlinesystems.ltd">hello@harborlinesystems.ltd</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© 2026 Harborline Systems Limited</span><span>7 years solving business problems. One system at a time.</span></div></footer></div>
+  </main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/" aria-label="Harborline Systems home"><span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Harborline <span class="wordmark-light">Systems</span></span></a><p>Engineering for the work ahead.</p></div><div class="footer-links"><a href="/agencies">Agency partnerships</a><a href="/businesses">Business solutions</a><a href="/services">Capabilities</a><a href="/work">Engineering work</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/careers">Careers</a><a href="/guides/white-label-software-development">White label guide</a><a href="/guides/choosing-a-software-development-partner">Choosing a partner</a></div><div class="footer-contact"><span>Based in Lagos, Nigeria</span><a href="mailto:hello@harborlinesystems.ltd">hello@harborlinesystems.ltd</a><span>UTC+1</span></div></div><div class="container footer-bottom"><span>© 2026 Harborline Systems Limited</span><span>7 years solving business problems. One system at a time.</span><button class="cookie-settings-link" type="button" data-cookie-settings aria-controls="cookie-consent-card" aria-expanded="false">Cookie settings</button></div></footer><aside id="cookie-consent-card" class="cookie-consent" data-cookie-consent hidden role="region" aria-label="Cookie consent preferences">
+  <div data-consent-intro>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-consent-title">We value your privacy.</h2>
+    <p class="cookie-consent-copy" id="cookie-consent-description">We use cookies to understand how visitors interact with Harborline and improve your browsing experience. You can choose which cookies to allow.</p>
+    <div class="cookie-consent-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-accept>Accept all</button>
+      <button type="button" data-cookie-reject>Reject optional</button>
+      <button type="button" data-cookie-customize>Customize</button>
+    </div>
+  </div>
+  <div data-consent-preferences hidden>
+    <p class="cookie-consent-kicker">Privacy preferences</p>
+    <h2 id="cookie-preferences-title" data-consent-preferences-title tabindex="-1">Cookie preferences</h2>
+    <p class="cookie-consent-copy">Choose which optional cookies to allow. Essential cookies are always active.</p>
+    <div class="cookie-category-list" role="group" aria-label="Cookie categories">
+      <div class="cookie-category">
+        <div><strong>Essential cookies</strong><p>Used to remember this consent choice.</p></div>
+        <span class="cookie-essential-status">Always active</span>
+      </div>
+      <div class="cookie-category">
+        <div><strong>Analytics cookies</strong><p>Optional cookies used for Google Analytics.</p></div>
+        <label class="cookie-toggle"><span class="sr-only">Allow Analytics cookies</span><input type="checkbox" data-cookie-analytics><span class="cookie-toggle-track" aria-hidden="true"></span></label>
+      </div>
+    </div>
+    <div class="cookie-consent-actions cookie-preference-actions">
+      <button class="cookie-consent-accept" type="button" data-cookie-save>Save preferences</button>
+      <button type="button" data-cookie-cancel>Back</button>
+    </div>
+  </div>
+</aside></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
