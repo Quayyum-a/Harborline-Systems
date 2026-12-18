@@ -1,6 +1,8 @@
 type ConsentWindow = Window & {
   gtag?: (...args: unknown[]) => void;
+  clarity?: (...args: unknown[]) => void;
   loadHarborlineGtm?: () => void;
+  loadHarborlineClarity?: () => void;
 };
 
 const COOKIE_NAME = 'harborline_consent';
@@ -24,6 +26,17 @@ function updateGoogleConsent(analytics: boolean): void {
     ad_personalization: 'denied',
   });
   if (analytics) consentWindow.loadHarborlineGtm?.();
+}
+
+function updateMicrosoftClarityConsent(analytics: boolean): void {
+  if (analytics) {
+    consentWindow.loadHarborlineClarity?.();
+    return;
+  }
+  consentWindow.clarity?.('consentv2', {
+    ad_Storage: 'denied',
+    analytics_Storage: 'denied',
+  });
 }
 
 export function initCookieConsent(): void {
@@ -68,6 +81,7 @@ export function initCookieConsent(): void {
     const secure = window.location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `${COOKIE_NAME}=${analytics ? 'v1.analytics' : 'v1.essential'}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax${secure}`;
     updateGoogleConsent(analytics);
+    updateMicrosoftClarityConsent(analytics);
     closeCard();
   };
 

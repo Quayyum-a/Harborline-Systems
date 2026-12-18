@@ -68,7 +68,7 @@ const cookieConsent = () => `<aside id="cookie-consent-card" class="cookie-conse
         <span class="cookie-essential-status">Always active</span>
       </div>
       <div class="cookie-category">
-        <div><strong>Analytics cookies</strong><p>Optional cookies used for Google Analytics.</p></div>
+        <div><strong>Analytics cookies</strong><p>Optional visitor analytics from Google Analytics and Microsoft Clarity.</p></div>
         <label class="cookie-toggle"><span class="sr-only">Allow Analytics cookies</span><input type="checkbox" data-cookie-analytics><span class="cookie-toggle-track" aria-hidden="true"></span></label>
       </div>
     </div>

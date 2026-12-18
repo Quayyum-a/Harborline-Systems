@@ -104,9 +104,24 @@ for (const route of routes) {
         if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
         else document.head.appendChild(tag);
       };
+      window.loadHarborlineClarity = function () {
+        window.clarity = window.clarity || function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        if (window.harborlineClarityLoaded) return;
+        window.harborlineClarityLoaded = true;
+        var first = document.getElementsByTagName('script')[0];
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.clarity.ms/tag/zuq1mxx4gv';
+        if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+        else document.head.appendChild(tag);
+      };
       if (saved === 'v1.analytics') {
         window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
         window.loadHarborlineGtm();
+        window.loadHarborlineClarity();
       }
     })();
   </script>
