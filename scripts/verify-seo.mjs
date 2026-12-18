@@ -5,6 +5,16 @@ import path from 'node:path';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const site = 'https://harborlinesystems.ltd';
+const serviceRoutes = [
+  { path: '/services/custom-software-development', title: 'Custom Software Development Worldwide | Harborline Systems' },
+  { path: '/services/web-mobile-applications', title: 'Web and Mobile Apps Worldwide | Harborline Systems' },
+  { path: '/services/backend-engineering-apis', title: 'Backend and API Engineering Worldwide | Harborline Systems' },
+  { path: '/services/ai-engineering', title: 'AI Engineering Worldwide | Harborline Systems' },
+  { path: '/services/business-automation-integrations', title: 'Business Automation Worldwide | Harborline Systems' },
+  { path: '/services/cloud-infrastructure-devops', title: 'Cloud Infrastructure and DevOps Worldwide | Harborline' },
+  { path: '/services/engineering-support', title: 'Ongoing Engineering Support Worldwide | Harborline Systems' },
+  { path: '/services/white-label-development', title: 'White Label Development Worldwide | Harborline Systems' },
+];
 let failures = 0;
 const pass = (message) => console.log(`  ok   ${message}`);
 const fail = (message) => { failures += 1; console.log(`  FAIL ${message}`); };
@@ -16,6 +26,10 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 console.log(`Sitemap: ${locs.length} URLs`);
 check(new Set(locs).size === locs.length, 'sitemap has no duplicate URLs');
 check(locs.every((url) => url.startsWith(`${site}/`)), 'sitemap URLs are absolute HTTPS on the canonical host');
+check(serviceRoutes.every(({ path }) => locs.includes(`${site}${path}`)), 'sitemap includes all eight service detail URLs');
+
+const routeManifest = JSON.parse(await readFile(path.join(dist, 'manus-routes.json'), 'utf8'));
+check(serviceRoutes.every(({ path, title }) => routeManifest.routes.some((route) => route.path === path && route.title === title)), 'route manifest includes all eight service paths with matching titles');
 
 const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
 console.log('Robots');
@@ -74,7 +88,22 @@ for (const url of locs) {
   check(missing.length === 0, `every @id reference resolves${missing.length ? ` (missing ${missing.join(', ')})` : ''}`);
   const org = graph.find((node) => node['@id'] === `${site}/#organization`);
   check(org?.legalName && org?.name && org?.url === `${site}/`, 'Organization has name, legalName and url');
+  check(org?.areaServed === 'Worldwide', 'Organization structured data declares worldwide service area');
   check(!/placeholder|lorem|example\.com|TODO/i.test(JSON.stringify(graph)), 'no placeholder text in structured data');
+
+  const serviceSpec = serviceRoutes.find((entry) => entry.path === route);
+  if (serviceSpec) {
+    const keywords = html.match(/<meta name="keywords" content="([^"]+)"/)?.[1]?.split(',').map((word) => word.trim()) ?? [];
+    const serviceNode = graph.find((node) => node['@type'] === 'Service' && node.url === url);
+    const faq = graph.find((node) => node['@type'] === 'FAQPage' && node['@id'] === `${url}#faq`);
+    check(title === serviceSpec.title, `service title matches route manifest title (${serviceSpec.title})`);
+    check(keywords.length >= 3 && keywords.length <= 8, `service has 3 to 8 route-specific keywords (${keywords.length})`);
+    check(html.includes(`<meta property="og:url" content="${url}">`), 'Open Graph URL matches the service canonical');
+    check(body.includes('Worldwide') && body.includes('Based in Lagos, Nigeria'), 'service copy states worldwide availability and Lagos base');
+    check(body.includes('href="/services"') && body.includes('aria-current="page"'), 'service page includes an accessible Services breadcrumb');
+    check(serviceNode?.areaServed === 'Worldwide' && serviceNode['@id'] === `${url}#service`, 'Service structured data has the route URL and worldwide coverage');
+    check(Boolean(faq?.mainEntity?.length), 'service page has FAQ structured data');
+  }
 
   const hrefs = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
   const broken = [];

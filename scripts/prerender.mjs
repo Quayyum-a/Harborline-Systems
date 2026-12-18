@@ -34,18 +34,19 @@ const organization = {
   email: EMAIL,
   description: 'A software and AI engineering company helping digital agencies and businesses design, build, improve, automate and maintain digital systems.',
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
-  areaServed: { '@type': 'Country', name: 'Nigeria' },
+  areaServed: 'Worldwide',
   knowsAbout,
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL },
   sameAs: [GITHUB_URL],
 };
 const website = { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: BRAND, alternateName: [LEGAL_NAME], inLanguage: 'en', publisher: { '@id': orgId } };
 
-const service = (id, name, description, url, serviceType) => ({ '@type': 'Service', '@id': `${site}${id}`, name, description, serviceType, url: `${site}${url}`, provider: { '@id': orgId } });
+const service = (id, name, description, url, serviceType) => ({ '@type': 'Service', '@id': `${site}${id}`, name, description, serviceType, areaServed: 'Worldwide', url: `${site}${url}`, provider: { '@id': orgId } });
 const routeServices = {
   '/agencies': [service('/agencies#service', 'White label engineering for agencies', 'Confidential white label software engineering delivered behind the agency brand, inside the agency repository and workflow.', '/agencies', 'White label software engineering')],
   '/businesses': [service('/businesses#service', 'Software, AI and automation for businesses', 'Practical software, AI features and business automation shaped around an operational problem.', '/businesses', 'Custom software and automation')],
-  '/services': services.map((entry, i) => service(`/services#service-${i + 1}`, entry.title, entry.detail, '/services', entry.title)),
+  '/services': services.map((entry) => service(`${entry.path}#service`, entry.title, entry.detail, entry.path, entry.title)),
+  ...Object.fromEntries(services.map((entry) => [entry.path, [service(`${entry.path}#service`, entry.title, entry.detail, entry.path, entry.title)]])),
 };
 
 const crumbs = (route, title) => {
@@ -53,6 +54,7 @@ const crumbs = (route, title) => {
   const items = [{ name: 'Home', url: `${site}/` }];
   if (route.startsWith('/guides/')) items.push({ name: 'Guides', url: `${site}${route}` });
   if (route.startsWith('/work/')) items.push({ name: 'Engineering work', url: `${site}/work` });
+  if (route.startsWith('/services/')) items.push({ name: 'Services', url: `${site}/services` });
   items.push({ name: title.split(' | ')[0], url: `${site}${route}` });
   return { '@type': 'BreadcrumbList', '@id': `${site}${route}#breadcrumb`, itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.url })) };
 };
@@ -60,10 +62,11 @@ const crumbs = (route, title) => {
 const faqNode = (canonical, entries) => ({ '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: entries.map(([name, answer]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: plain(answer) } })) });
 
 for (const route of routes) {
-  const { title, description } = pages.getMetadata(route);
+  const { title, description, keywords = 'software engineering, white label engineering, AI automation, business software, Lagos Nigeria' } = pages.getMetadata(route);
   const body = pages.renderPage(route);
   const canonical = `${site}${route}`;
   const guide = guides.find((entry) => entry.path === route);
+  const serviceEntry = services.find((entry) => entry.path === route);
   const graph = [structuredClone(organization), structuredClone(website)];
   const pageNode = { '@type': route === '/about' ? 'AboutPage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${site}/#website` }, about: { '@id': orgId }, primaryImageOfPage: { '@type': 'ImageObject', url: ogImage } };
   graph.push(pageNode);
@@ -71,6 +74,7 @@ for (const route of routes) {
   if (breadcrumb) { graph.push(breadcrumb); pageNode.breadcrumb = { '@id': breadcrumb['@id'] }; }
   if (routeServices[route]) graph.push(...routeServices[route]);
   if (route === '/how-it-works') graph.push(faqNode(canonical, pages.getFaqs()));
+  if (serviceEntry) graph.push(faqNode(canonical, [[serviceEntry.faqQuestion, serviceEntry.faqAnswer]]));
   // JobPosting structured data is intentionally withheld until posting dates and eligible
   // applicant locations are confirmed. The roles remain available as ordinary indexable pages.
   if (guide) {
@@ -128,7 +132,7 @@ for (const route of routes) {
   <meta name="google-site-verification" content="WYcCIBXPndtFN1SFAGP8aJ0JVTA7Riy0z-jdJyfgmbE">
 ${route === '/' ? '  <meta name="msvalidate.01" content="8BC99A1F41780B26A06BFAC8D204CE5A" />\n' : ''}  <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robotsDirective}">
-  <meta name="keywords" content="software engineering, white label engineering, AI automation, business software, Lagos Nigeria">
+  <meta name="keywords" content="${esc(keywords)}">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
