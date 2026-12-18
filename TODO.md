@@ -37,3 +37,9 @@
 - [x] **Static email-only portal.** Keep all twelve roles in `src/careers.ts`; the directory, search, department filter, role pages and encoded mail drafts are generated from this source. No applicant details or CVs are stored by the site.
 - [x] **Transparent proposed terms.** Present remote collaboration, a proposed three-month duration, hours to be agreed, and compensation under review with no paid compensation promised. Do not imply a permanent role.
 - [ ] **JobPosting structured data.** Currently withheld. Confirm an accurate posting date and the applicant-location eligibility for each vacancy before adding `JobPosting` markup; do not infer a Nigeria-only or worldwide applicant pool from the remote working arrangement.
+
+## Service landing pages and accessibility — active
+
+- [x] **Service-specific landing pages.** Create a useful, distinct landing page for each of the eight existing service offerings, with natural worldwide SEO titles and service-specific copy, scope, outcomes, FAQs, keywords, breadcrumbs, internal links and Service structured data. Harborline remains described as based in Lagos, Nigeria and serving clients remotely worldwide. All eight routes passed the production build and SEO checks for unique titles/descriptions, canonical and social URLs, keywords, page content, worldwide schema, links, route manifest and sitemap. This does not claim a full accessibility audit.
+- [x] **Correct the reported contrast pairings.** Darken the Harborline wordmark suffix and navigation text, and use the deep brand green for selected-work index numbers. The new foreground/surface ratios are 4.86:1 for the header text and 8.85:1 for the index numbers; the updated desktop Preview was visually inspected. No site-wide accessibility score is claimed.
+- [ ] **Full accessibility audit.** Re-run PageSpeed Insights or an equivalent whole-site audit against an accessible public URL; production deployment was not authorized for this work.
